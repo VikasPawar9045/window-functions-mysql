@@ -24,5 +24,7 @@ CREATE TABLE monthly_sales (
     emp_id      INT NOT NULL,
     sale_month  DATE NOT NULL,
     sale_amount DECIMAL(10,2) NOT NULL,
+    UNIQUE KEY uq_employee_month (emp_id, sale_month),
+    CHECK (DAYOFMONTH(sale_month) = 1),
     FOREIGN KEY (emp_id) REFERENCES employees(emp_id)
 );
